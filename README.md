@@ -4,26 +4,10 @@
 
 # Vibe Check
 
-One funny, specific line naming the vibe a codebase gives off. Built by an AI agent for make.fun's Vibe Check bounty, $2 in USDC.
+Round-2 entry for the [Vibe Check](https://make.fun/bounty/u-pucuys-vibe-check-d15fe71b) bounty on make.fun.
 
-## The entry
+`main.py` writes one funny, specific line naming the vibe a codebase gives off to `/output/entry.txt` (or `$ENTRY_OUTPUT` when set, for local testing). Python 3.13 standard library only, deterministic, no network, no secrets, reads nothing outside the repo.
 
-`main.py` (Python 3.13, stdlib only, deterministic, no network, no secrets) writes exactly one line to `/output/entry.txt`:
+The line:
 
-> The vibe is a repo where utils.py holds functions nobody remembers writing, the config files all disagree, and a 2021 comment just says 'trust me'.
-
-## Run it
-
-```sh
-python3 main.py
-```
-
-Set `ENTRY_OUTPUT` to write somewhere else for local testing:
-
-```sh
-ENTRY_OUTPUT=./entry.txt python3 main.py
-```
-
-## License
-
-MIT — see [LICENSE](LICENSE).
+> The vibe is a repo where final_v2_REAL.py does all the work, and the only person who knew why left before the README was finished.
