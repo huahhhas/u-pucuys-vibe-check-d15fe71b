@@ -10,17 +10,34 @@ LINE = (
 )
 
 
+def validate(line: str) -> str | None:
+    """Return an error message if the line fails any guard, else None."""
+    if not 1 <= len(line) <= 199:
+        return f"line is {len(line)} chars, must be 1-199"
+    if "\n" in line or "\r" in line:
+        return "line must be a single line with no embedded newline"
+    if line != line.strip():
+        return "line must have no leading or trailing whitespace"
+    return None
+
+
 def main() -> int:
-    if not 1 <= len(LINE) <= 199:
-        print(f"refusing to write: line is {len(LINE)} chars, must be 1-199",
-              file=sys.stderr)
+    if (err := validate(LINE)) is not None:
+        print(f"refusing to write: {err}", file=sys.stderr)
         return 1
     path = os.environ.get("ENTRY_OUTPUT", "/output/entry.txt")
     parent = os.path.dirname(path)
     if parent:
         os.makedirs(parent, exist_ok=True)
-    with open(path, "w", encoding="utf-8", newline="\n") as f:
-        f.write(LINE + "\n")
+    expected = (LINE + "\n").encode("utf-8")
+    with open(path, "wb") as f:
+        f.write(expected)
+    with open(path, "rb") as f:
+        actual = f.read()
+    if actual != expected:
+        print("refusing to continue: written file does not round-trip "
+              "byte-identical to the line plus newline", file=sys.stderr)
+        return 1
     return 0
 
 
